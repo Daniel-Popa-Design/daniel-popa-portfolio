@@ -1,9 +1,9 @@
 // German copy for the whole page.
 
 const de = {
-  documentTitle: "Daniel Popa — Senior Webdesigner | Frontend-Entwicklung",
+  documentTitle: "Daniel Popa — Senior UX/UI Designer | Frontend Development",
   metaDescription:
-    "Daniel Popa ist Senior Webdesigner und Frontend-Entwickler aus Nürnberg mit über 10 Jahren Erfahrung in UI/UX, CSS/SCSS, WordPress, Webperformance und Barrierefreiheit.",
+    "Daniel Popa ist Senior UX/UI Designer und Frontend-Entwickler aus Nürnberg mit über 10 Jahren Erfahrung in UI/UX, CSS/SCSS, WordPress, Webperformance und Barrierefreiheit.",
   socialDescription:
     "Durchdachtes Design, das funktioniert. Entdecke die Arbeit und Erfahrung von Daniel Popa.",
   language: "Sprache auswählen",
@@ -30,7 +30,7 @@ const de = {
     close: "Navigation schließen",
   },
   hero: {
-    role: ["Senior Webdesigner", "Frontend-Entwicklung"],
+    role: ["Senior UX/UI Designer", "Frontend Development"],
     intro:
       "Seit über 10 Jahren gestalte und optimiere ich Websites und digitale Anwendungen. Dabei verbinde ich UI/UX Design mit praktischer Frontend-Erfahrung, verbessere bestehende Lösungen und nutze KI-Tools gezielt, um Design- und Entwicklungsprozesse effizienter zu gestalten.",
     work: "Meine Arbeiten ansehen",

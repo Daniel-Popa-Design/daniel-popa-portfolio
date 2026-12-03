@@ -1,9 +1,9 @@
 // English copy for the whole page.
 
 const en = {
-  documentTitle: "Daniel Popa — Senior Web Designer | Frontend Development",
+  documentTitle: "Daniel Popa — Senior UX/UI Designer | Frontend Development",
   metaDescription:
-    "Daniel Popa is a Senior Web Designer and Frontend Developer based in Nuremberg with 10+ years of experience in UI/UX, CSS/SCSS, WordPress, web performance and accessibility.",
+    "Daniel Popa is a Senior UX/UI Designer and Frontend Developer based in Nuremberg with 10+ years of experience in UI/UX, CSS/SCSS, WordPress, web performance and accessibility.",
   socialDescription:
     "Thoughtful design, made to work. Explore the practice and experience of Daniel Popa.",
   language: "Choose language",
@@ -30,7 +30,7 @@ const en = {
     close: "Close navigation menu",
   },
   hero: {
-    role: ["Senior Web Designer", "Frontend Development"],
+    role: ["Senior UX/UI Designer", "Frontend Development"],
     intro:
       "For over 10 years, I have been designing and optimizing websites and digital applications. I combine UI/UX design with hands-on frontend experience, improve existing solutions, and use AI tools purposefully to make design and development processes more efficient.",
     work: "Explore my work",
