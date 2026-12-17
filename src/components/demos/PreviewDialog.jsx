@@ -2,15 +2,19 @@
 
 import { useEffect, useId, useRef } from "react";
 import { countdownDomains } from "./portalData.js";
+import { useSlidingPill } from "../../slidingPill.js";
 
 export function PreviewSwitcher({ legend, options, value, onChange }) {
+  const groupRef = useSlidingPill(value);
+
   return (
     <fieldset className="module-preview__switcher">
       <legend>{legend}</legend>
-      <div>
+      <div ref={groupRef}>
         {options.map(([key, label]) => (
           <button
             aria-pressed={value === key}
+            data-pill-option=""
             key={key}
             onClick={() => onChange(key)}
             type="button"

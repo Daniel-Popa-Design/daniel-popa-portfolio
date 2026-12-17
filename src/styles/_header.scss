@@ -188,18 +188,8 @@
   font-size: 0.8125rem;
 }
 
-// Current section (follows the scroll position, set in App.jsx) — ink pill.
-// The other links only get a light grey fill on hover, so "you are here"
-// and "you can go here" never look the same.
-.primary-navigation > a.is-active {
-  color: #fff;
-  background: var(--badge-ink);
-
-  &:hover {
-    color: #fff;
-    background: #4a4a48;
-  }
-}
+// Current section (follows the scroll position, set in SiteHeader.jsx) and the
+// hover highlight: one sliding pill, see _sliding-pill.scss
 
 // Call to action — teal pill
 .primary-navigation .nav-contact {

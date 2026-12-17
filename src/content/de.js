@@ -1,11 +1,13 @@
 // German copy for the whole page.
 
 const de = {
-  documentTitle: "Daniel Popa — Senior UX/UI Designer | Frontend Development",
+  documentTitle: "Daniel Popa — Senior UX/UI Designer | Design Systems & Frontend",
   metaDescription:
-    "Daniel Popa ist Senior UX/UI Designer und Frontend-Entwickler aus Nürnberg mit über 10 Jahren Erfahrung in UI/UX, CSS/SCSS, WordPress, Webperformance und Barrierefreiheit.",
+    "Daniel Popa ist Senior UX/UI Designer aus Nürnberg mit über 10 Jahren Erfahrung in UX/UI Design, Design Systems, Frontend, Webperformance und Barrierefreiheit.",
   socialDescription:
     "Durchdachtes Design, das funktioniert. Entdecke die Arbeit und Erfahrung von Daniel Popa.",
+  socialImage: "og-image.jpg", // in public/, 1200 × 630
+  socialImageAlt: "Daniel Popa – Senior UX/UI Designer | Design Systems & Frontend, mit Porträtfoto",
   language: "Sprache auswählen",
   skip: "Zum Inhalt springen",
   home: "Daniel Popa, Startseite",
@@ -30,11 +32,12 @@ const de = {
     close: "Navigation schließen",
   },
   hero: {
-    role: ["Senior UX/UI Designer", "Frontend Development"],
+    role: ["Senior UX/UI Designer", "Design Systems & Frontend"],
     intro:
-      "Seit über 10 Jahren gestalte und optimiere ich Websites und digitale Anwendungen. Dabei verbinde ich UI/UX Design mit praktischer Frontend-Erfahrung, verbessere bestehende Lösungen und nutze KI-Tools gezielt, um Design- und Entwicklungsprozesse effizienter zu gestalten.",
+      "Seit über 10 Jahren gestalte und optimiere ich Websites und digitale Anwendungen. Dabei verbinde ich UX/UI Design mit praktischer Frontend-Erfahrung, verbessere bestehende Lösungen und nutze KI-Tools gezielt, um Design- und Entwicklungsprozesse effizienter zu gestalten.",
     work: "Meine Arbeiten ansehen",
     downloadCv: "Lebenslauf herunterladen",
+    cvFile: "Lebenslauf_Daniel_Popa.pdf", // in public/
     about: "Über mich",
     art: "Porträt von Daniel Popa im hellblauen Hemd",
     location: "Standort",
@@ -65,25 +68,25 @@ const de = {
         icon: "target",
         label: "Der Ansatz",
         text:
-          "Palettenwerte kontextunabhängig wiederverwenden; etablierte Rollen wie Links und Artikeltitel über semantische Aliase abbilden.",
+          "Jede Farbe bekommt eine klare Aufgabe: Text, Titel, Link, Hintergrund oder Fläche. Darunter liegen gemeinsame Graustufen und die Farben der Marke.",
       },
       {
         icon: "bulb",
         label: "Warum das wichtig ist",
         text:
-          "Ein Komponenten-Stylesheet bedient alle sieben Marken: Ein Rebranding ändert nur die lokale Farbdatei, der Dunkelmodus belegt lediglich Variablen unter [data-theme=\"dark\"] neu, und rund 4.800 Grau-Referenzen bleiben überall konsistent – ohne ausufernde Sammlung einzelner semantischer Namen.",
+          "Ein Komponenten-Stylesheet bedient alle sieben Marken: Ein Rebranding ändert nur die lokale Farbdatei, der Dunkelmodus belegt lediglich Variablen unter [data-theme=\"dark\"] neu, und rund 4.500 Grau-Referenzen bleiben überall konsistent.",
       },
       {
         icon: "puzzle",
         label: "Mein Beitrag",
         text:
-          "Eine Farbstrategie in vier Ebenen: eine globale Graustufen-Skala (--gr5 bis --gr93, benannt nach % Schwarz) für alle Marken, Marken-Basiswerte je Portal (--PrCl, --AcCl), wenige semantische Rollen für Text, Titel, Links, Hintergründe und Buttons sowie nummerierte Hell/Dunkel-Paare wie --Cc25 für alles Übrige – Marke für Marke ausgerollt.",
+          "Eine Farbstrategie in vier Ebenen: eine globale Graustufen-Skala (--gr5 bis --gr93, benannt nach % Schwarz) für alle Marken, Marken-Basiswerte je Portal (--PrCl, --AcCl), semantische Rollen für Text, Titel, Links, Hintergründe und Buttons sowie Flächen-Tokens wie --sf16 für farbige Bereiche in Modulen – Marke für Marke ausgerollt.",
       },
       {
-        icon: "unsemantic",
-        label: "Unsemantische Farben",
+        icon: "before-after",
+        label: "Vorher und nachher",
         text:
-          "--Cc25 benennt eine Farbe, keine Rolle. Es hält je einen Wert für Hell- und Dunkelmodus und wird direkt in Komponenten wie dem Countdown eingesetzt – überall dort, wo die Markenfarbe ohne globale Bedeutung gebraucht wird, ganz ohne neues semantisches Alias.",
+          "Früher hatten die Farben nur Nummern, etwa --Cc25 – wofür sie da sind, verriet der Name nicht. Von 7.136 solchen Verweisen sind noch 54 übrig, alle auf einer Website außerhalb der sieben Marken.",
       },
     ],
     tokenDemo: {
@@ -93,12 +96,12 @@ const de = {
       gray: "Graustufen",
       brand: "Marke",
       role: "Rolle",
-      palette: "Palette",
+      surface: "Fläche",
       notes: [
         "Für alle Marken gleich – benannt nach % Schwarz",
         "Ein Wert je Portal – nur hier ändert ein Rebranding etwas",
         "Wiederkehrende Aufgaben bekommen einen Namen",
-        "Eine Farbe, keine Rolle – je ein Wert für Hell und Dunkel",
+        "Farbige Flächen in Modulen – je ein Wert für Hell und Dunkel",
       ],
       layersCaption: "Jede Ebene baut auf der vorherigen auf – von allgemein zu spezifisch",
       modulesCaption: "Gleiche Struktur – nur die Tokens wechseln",
@@ -113,7 +116,7 @@ const de = {
       uses: {
         brand: "Markenfarbe – Button und Kommentar-Link der Umfrage",
         title: "Semantische Rolle – Titel des Countdowns",
-        tile: "Palettenwert – Ziffern-Kacheln des Countdowns",
+        tile: "Flächen-Token – Ziffern-Kacheln des Countdowns",
       },
       tokensNote:
         "Gleiche Komponenten, gleiches CSS – beim Umschalten ändern sich nur diese Werte.",
@@ -166,25 +169,25 @@ const de = {
             },
             {
               term: "Übersicht",
-              text: "Ein eigenes semantisches Token für jede Farbanwendung führt zu einer endlosen Liste von Variablen mit denselben Werten.",
+              text: "Nummern wie --Cc25 sagen nicht, wofür eine Farbe da ist. Wer sie ändert, muss erst suchen, wo sie überall vorkommt.",
             },
           ],
           solutionLabel: "Umsetzung",
           solutionLead:
-            "Nicht jede Farbanwendung braucht ein eigenes semantisches Token. Ich habe die Farben in vier Ebenen geordnet – von allgemein zu spezifisch – und Marke für Marke ausgerollt:",
+            "Der Name einer Farbe soll zeigen, wofür sie da ist. Ich habe die Farben in vier Ebenen geordnet – von allgemein zu spezifisch – und Marke für Marke ausgerollt:",
           steps: [
             "Globale Graustufen von --gr5 bis --gr93, benannt nach % Schwarz – für alle Marken gleich.",
             "Marken-Basiswerte je Portal (--PrCl1, --AcCl) – die einzige Datei, die ein Rebranding ändert.",
-            "Wenige semantische Rollen für Wiederkehrendes: Text, Titel, Links, Hintergründe und Buttons (z. B. --lk → --PrCl1).",
-            "Nummerierte Hell/Dunkel-Paare wie --Cc25 für alles Übrige – eine Farbe, keine Rolle, direkt in Komponenten nutzbar.",
+            "Semantische Rollen für Wiederkehrendes: Text, Titel, Links, Hintergründe und Buttons (z. B. --lk → --PrCl1).",
+            "Flächen-Tokens wie --sf16 für farbige Bereiche in Modulen – je ein Wert für Hell und Dunkel, den jede Marke selbst belegt.",
           ],
           resultLabel: "Ergebnis",
           result:
-            "Ein Komponenten-Stylesheet bedient alle sieben Marken. Ein Rebranding ändert nur die lokale Farbdatei, der Dunkelmodus belegt lediglich Variablen neu.",
+            "Ein Komponenten-Stylesheet bedient alle sieben Marken, und von 7.136 alten Farbverweisen sind noch 54 übrig. Ein Rebranding ändert nur die lokale Farbdatei, der Dunkelmodus belegt lediglich Variablen neu.",
           moreLabel: "So bin ich vorgegangen",
           deeperLabel: "Technische Details",
           deeper:
-            "Der Dunkelmodus setzt die Variablen unter [data-theme=\"dark\"] neu – die Komponenten selbst bleiben unverändert. Rund 4.800 Grau-Referenzen nutzen dieselbe Skala und bleiben überall konsistent. Beispiel Countdown: Der Titel nutzt die semantische Rolle --modTtl (hell → --gr80 · #333333, dunkel → --gr5 · #f2f2f2), die Ziffern-Kacheln den unsemantischen Wert --Cc25 (Northstar: #285b78 hell, #020202 dunkel). Gern erkläre ich die Details im Gespräch.",
+            "Der Dunkelmodus setzt die Variablen unter [data-theme=\"dark\"] neu – die Komponenten selbst bleiben unverändert. Rund 4.500 Grau-Referenzen nutzen dieselbe Skala und bleiben überall konsistent. Beispiel Countdown: Der Titel nutzt die semantische Rolle --txB für Text (hell → --gr66 · #575757, dunkel → --gr23 · #c4c4c4), die Ziffern-Kacheln das Flächen-Token --sf16 (Northstar: #285b78 hell, #020202 dunkel). Gern erkläre ich die Details im Gespräch.",
         },
       },
       {
@@ -367,7 +370,7 @@ const de = {
         ],
         resultLabel: "Ergebnis",
         result:
-          "Neue Module entstehen und werden geprüft, bevor sie die Seite erreichen: Das Countdown-Modul ging in unter zwei Wochen von der ersten Story in Produktion, und der Kontrast-Audit über drei Kernmarken sank im Team von 1.708 Befunden auf 0.",
+          "Neue Module entstehen und werden geprüft, bevor sie die Seite erreichen: Das Countdown-Modul ging in knapp vier Wochen von der ersten Story in Produktion, und der Kontrast-Audit über drei Kernmarken sank im Team von 1.708 Befunden auf 0.",
         moreLabel: "So bin ich vorgegangen",
         deeperLabel: "Technische Details",
         // Toggletip on the first mention in the technical details
@@ -502,13 +505,13 @@ const de = {
     noteLabel: "10+ Jahre im Web",
     noteTab: "seit 2011",
     intro:
-      "Ich komme aus der Grafik- und Mediengestaltung – und arbeite bis heute so: Design und Frontend zusammen, von der ersten Idee bis zur fertigen Seite. Seit 2014 gestalte und entwickle ich bei Computec Media responsive Websites, Landingpages und WordPress-Frontends für verschiedene Medienmarken. Mein Fokus: UI/UX, Webperformance und Barrierefreiheit.",
+      "Ich komme aus der Grafik- und Mediengestaltung – und arbeite bis heute so: Design und Frontend zusammen, von der ersten Idee bis zur fertigen Seite. Seit 2014 gestalte und entwickle ich bei Computec Media responsive Websites, Landingpages und WordPress-Frontends für verschiedene Medienmarken. Mein Fokus: UX/UI, Webperformance und Barrierefreiheit.",
   },
-  // Quote verbatim from the Zwischenzeugnis (Computec Media, 29 Sep 2026)
+  // Quote verbatim from the signed Zwischenzeugnis (Computec Media, 27 Oct 2026)
   testimonial: {
     eyebrow: "Was andere sagen",
     quote:
-      "Er kommunizierte klar, freundlich und lösungsorientiert und genoss bei allen Beteiligten hohes Vertrauen und hohe Wertschätzung.",
+      "Er kommunizierte klar, freundlich und lösungsorientiert und genoss bei allen Beteiligten stets höchstes Vertrauen und höchste Wertschätzung.",
     name: "Markus Wollny",
     role: "Leiter Web-Entwicklung, Computec Media",
   },
@@ -523,7 +526,7 @@ const de = {
     groups: [
       {
         icon: "interface",
-        title: "UI/UX-Design",
+        title: "UX/UI Design",
         description:
           "Nutzerorientierte Interfaces – von der ersten Idee bis zum getesteten Prototyp.",
         skills: ["UI-Konzepte", "Wireframes", "Prototyping", "Mobile First"],
@@ -549,7 +552,7 @@ const de = {
         skills: [
           "HTML5",
           "CSS / SCSS",
-          { name: "JavaScript", level: "Grundkenntnisse" },
+          { name: "JavaScript", level: "praktische Erfahrung" },
           { name: "React", level: "erste Praxiserfahrung" },
           "WordPress",
           { name: "PHP-Templates", level: "praktische Erfahrung" },
@@ -584,42 +587,49 @@ const de = {
     // Texts follow the CV (public/Lebenslauf_Daniel_Popa.pdf) — keep both in sync.
     entries: [
       {
-        range: "2008–2011",
-        duration: "3 Jahre",
+        range: "März 2008 – August 2011",
+        duration: "3,5 Jahre",
         role: "Grafik- & Mediengestalter Digital & Print",
         company: "S.C. Noblesse S.R.L. · Hermannstadt, Rumänien",
         description:
-          "Gestaltung digitaler und gedruckter Medien, Logos und Corporate Designs sowie Entwicklung visueller Konzepte.",
+          "Lokalzeitung und Wirtschafts\u00ADmagazine gesetzt, Anzeigen und Flash-Banner gestaltet.",
       },
       {
-        range: "2011–2014",
-        duration: "3 Jahre",
-        role: "Mediengestalter · Freelancer",
+        range: "Oktober 2011 – Juli 2014",
+        duration: "knapp 3 Jahre",
+        role: "Web- & Mediengestalter",
         company: "World of Cruise S.R.L. · Hermannstadt, Rumänien",
         description:
-          "Gestaltung und Entwicklung von Websites und Frontends mit HTML, CSS, JavaScript und jQuery. Erstellung von Print- und Digitalmedien, Logos und Corporate Designs sowie Kundenberatung.",
+          "Website gestaltet und betreut, digitale Karten sowie Print- und Digitalmedien erstellt.",
       },
       {
-        range: "2014–2016",
+        range: "Juli 2014 – Juli 2016",
         duration: "2 Jahre",
-        role: "Trainee UI/UX Design & Frontend Development",
+        role: "Trainee UX/UI & Web Design",
         company: "Computec Media GmbH · Fürth, Deutschland",
         description:
-          "Mitarbeit bei Konzeption, Design und Entwicklung von Websites, Landingpages und UI-Prototypen. Entwicklung von WordPress-Themes und Frontend-Komponenten sowie Testing und Performance-Optimierung.",
+          "UI-Prototypen und Landingpages mitgestaltet, WordPress-Themes umgesetzt.",
       },
       {
-        range: "2016 – heute",
-        since: 2016,
-        role: "UI/UX Designer & Frontend Developer",
+        range: "Juli 2016 – heute",
+        since: "2016-07",
+        role: "UX/UI & Web Designer",
         company: "Computec Media GmbH · Fürth, Deutschland",
-        description:
-          "Konzeption, Neugestaltung und kontinuierliche Optimierung responsiver Websites und digitaler Anwendungen für verschiedene Medienmarken. Entwicklung eines zentralen CSS-Farbsystems mit semantischen und wiederverwendbaren Variablen für konsistente UI-Gestaltung im Hell- und Dunkelmodus (siehe Fallstudie 01). Entwicklung und Pflege von Frontend-Komponenten, WordPress-Themes und PHP-Templates mit HTML, CSS/SCSS und JavaScript. Optimierung von Webperformance, Core Web Vitals, Barrierefreiheit und SEO. Erstellung von UI-Konzepten, Wireframes und Prototypen in Zusammenarbeit mit Backend, Marketing und weiteren Teams sowie gezielter Einsatz von KI-Tools.",
+        points: [
+          "Konzeption und Gestaltung von Modulen, Landingpages und Templates mit Wireframes, Mockups und Prototypen, u. a. für PC Games, PC Games Hardware und buffed.",
+          "Dark Mode für mehrere Marken konzipiert und umgesetzt (Farben, Kontraste, Icons).",
+          "Design- und Layoutvorgaben für das Barrierefreiheitsstärkungsgesetz nach WCAG angepasst, z. B. den Kontrast eines Badges von 4,09:1 auf 8,31:1 erhöht.",
+          "Designvorgaben und wiederverwendbare CSS-Klassen für die Entwicklung erstellt und bis zur Live-Schaltung mit Entwicklung, Redaktion und Marketing abgestimmt.",
+          "Frontend-Komponenten, WordPress-Themes und PHP-Templates mit HTML, CSS/SCSS und JavaScript entwickelt und gepflegt.",
+          "KI-Tools wie Claude Code gezielt für Prototypen, UI-Komponenten und Prüfwerkzeuge eingesetzt und die Ergebnisse selbst geprüft.",
+          "Newsletter, Kampagnen- und Advertorial-Landingpages für Werbekunden gestaltet.",
+        ],
       },
     ],
   },
   contact: {
     title: "Lass uns sprechen",
-    lead: "Ich bin offen für neue Aufgaben in UI/UX-Design und Frontend-Entwicklung – remote oder vor Ort in Nürnberg.",
+    lead: "Ich bin offen für neue Aufgaben in UX/UI Design und Frontend-Entwicklung – remote oder vor Ort in Nürnberg.",
     emailCta: "E-Mail schreiben",
     linkedin: "LinkedIn",
     email: "popadaniel.office@gmail.com",

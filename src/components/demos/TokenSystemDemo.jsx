@@ -94,14 +94,14 @@ export function TokenSystemDemo({ text, onPreview }) {
                   --lk → --PrCl1
                 </span>
                 <span>
-                  <i style={{ background: "#333333" }} />
-                  --modTtl → --gr80
+                  <i style={{ background: "#575757" }} />
+                  --txB → --gr66
                 </span>
               </span>
               <p className="ds-layers__note">{demo.notes[2]}</p>
             </li>
             <li>
-              <span className="ds-layers__name">{demo.palette}</span>
+              <span className="ds-layers__name">{demo.surface}</span>
               <span className="ds-layers__chips">
                 <i
                   className="ds-layers__split"
@@ -109,7 +109,7 @@ export function TokenSystemDemo({ text, onPreview }) {
                 />
               </span>
               <code>
-                --Cc25 · {text.light} / {text.dark}
+                --sf16 · {text.light} / {text.dark}
               </code>
               <p className="ds-layers__note">{demo.notes[3]}</p>
             </li>

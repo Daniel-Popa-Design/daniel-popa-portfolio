@@ -16,11 +16,11 @@ export function ModulePreview({ open, onClose, text, timerText, language }) {
   const tokens = [
     ["--PrCl1", portal.cc25, preview.uses.brand],
     [
-      isLight ? "--modTtl → --gr80" : "--modTtl → --gr5",
-      isLight ? "#333333" : "#f2f2f2",
+      isLight ? "--txB → --gr66" : "--txB → --gr23",
+      isLight ? "#575757" : "#c4c4c4",
       preview.uses.title,
     ],
-    ["--Cc25", isLight ? portal.cc25 : "#020202", preview.uses.tile],
+    ["--sf16", isLight ? portal.cc25 : "#020202", preview.uses.tile],
   ];
 
   return (

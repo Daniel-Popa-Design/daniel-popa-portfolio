@@ -56,6 +56,8 @@ function App({ initialLanguage }) {
     setMeta("meta-description", "content", locale.metaDescription);
     setMeta("og-title", "content", locale.documentTitle);
     setMeta("og-description", "content", locale.socialDescription);
+    setMeta("og-image", "content", absoluteUrlFor("de") + locale.socialImage);
+    setMeta("og-image-alt", "content", locale.socialImageAlt);
     setMeta("og-url", "content", url);
     setMeta("og-locale", "content", language === "en" ? "en_US" : "de_DE");
     setMeta("canonical", "href", url);

@@ -1,0 +1,99 @@
+// Sliding highlights for button groups: main menu, preview switchers and the
+// Storybook toolbar. slidingPill.js writes the boxes; the pills travel there
+// with a small spring overshoot.
+//   ::before  light grey, follows the pointer (--hover-*)
+//   ::after   ink, the selected option (--selected-*), always on top of the grey
+// Loaded after _buttons.scss.
+
+:root {
+  --pill-hover: #efeee9;
+  --pill-selected: var(--badge-ink);
+  --pill-spring: linear(0, 0.18 7%, 0.56 16%, 0.9 26%, 1.06 35%, 1.08 40%, 1.05 48%, 1 58%, 0.985 70%, 1);
+  --pill-duration: 460ms;
+}
+
+// Selected option — static highlight (no JS, and the phone menu)
+.site-header .primary-navigation > a.is-active,
+#main .sb-seg button[aria-pressed="true"],
+#main .module-preview__switcher button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--pill-selected);
+}
+
+@mixin pill($name) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: var(--#{$name}-w);
+  height: var(--#{$name}-h);
+  border-radius: 999px;
+  translate: var(--#{$name}-x) var(--#{$name}-y);
+  transition:
+    translate var(--pill-duration) var(--pill-spring),
+    width var(--pill-duration) var(--pill-spring),
+    opacity 160ms ease;
+  content: "";
+  pointer-events: none;
+}
+
+@mixin sliding-pills {
+  position: relative;
+  isolation: isolate;
+  // Keeps the spring overshoot inside the group; 4px stay free for focus rings
+  overflow: clip;
+  overflow-clip-margin: 4px;
+
+  &::before {
+    @include pill("hover");
+
+    background: var(--pill-hover);
+  }
+
+  &::after {
+    @include pill("selected");
+
+    background: var(--pill-selected);
+  }
+
+  // Reduced motion: a short plain slide without the spring (as in Nexus);
+  // !important because _base.scss cuts every transition to 0.01ms
+  @media (prefers-reduced-motion: reduce) {
+    &:not([data-hover-still])::before,
+    &:not([data-selected-still])::after {
+      transition-duration: 160ms !important;
+      transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+  }
+
+  &[data-hover="off"]::before,
+  &[data-selected="off"]::after {
+    opacity: 0;
+  }
+
+  &[data-hover-still]::before,
+  &[data-selected-still]::after {
+    transition: none;
+  }
+
+  // The options stay transparent: the pills are the only highlight
+  > [data-pill-option],
+  > [data-pill-option]:hover,
+  > [data-pill-option]:is([aria-pressed="true"], .is-active) {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+  }
+}
+
+#main .sb-seg[data-hover],
+#main .module-preview__switcher > [data-hover] {
+  @include sliding-pills;
+}
+
+// Menu: from tablet up; the phone menu is a vertical list
+@media (min-width: 701px) {
+  .site-header .primary-navigation[data-hover] {
+    @include sliding-pills;
+  }
+}

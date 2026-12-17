@@ -128,7 +128,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 2px;
+  gap: 0 0.3em;
 }
 
 .pollModule__info-mark {
@@ -410,13 +410,12 @@
 
 .pollModule__question {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  padding: 15px;
+  grid-template-columns: 36px minmax(0, 1fr); // icon width
+  padding: 12px 15px;
   border-radius: 4px;
   background: color-mix(in srgb, var(--poll-ink) 5%, var(--poll-bg));
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
-  padding-block: 13px 10px;
 }
 
 .pollModule__question-mark {
@@ -436,7 +435,7 @@
 }
 
 .pollModule__question h4 {
-  margin: 1px 0 0;
+  margin: 0;
   font-weight: 300;
   color: inherit;
   line-height: 1.5;
@@ -496,7 +495,7 @@
 .pollModule__meta {
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr);
-  align-items: start;
+  align-items: center;
   gap: 12px;
   margin: 0;
   line-height: 1.5;

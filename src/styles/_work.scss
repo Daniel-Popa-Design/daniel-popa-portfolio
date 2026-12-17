@@ -257,8 +257,8 @@
 // Countdown wireframes — phone screens in the monochrome line style of the
 // wireframe set: light grey screens, thin dark outlines, grey image blocks,
 // outlined circles, solid pill button, connectors between screens.
-// Only the digit tiles (--Cc25) and the button (brand accent) take colour;
-// the dark screens swap the surface (--gr80) and the title (--modTtl → --gr5).
+// Only the digit tiles (--sf16) and the button (brand accent) take colour;
+// the dark screens swap the surface (--gr80) and the title (--txB → --gr23).
 //
 // Fixed internal geometry (200px screen) so the connectors hit their parts.
 
@@ -276,8 +276,8 @@
   --m-inner: #2b2b2b; // outlines inside the screen
   --m-fill: #d9dcdf; // grey image block
   --m-text: #b4b8bb; // placeholder copy
-  --m-title: #2b2b2b; // --modTtl (light → --gr80)
-  --m-tile: var(--brand-northstar); // --Cc25 light
+  --m-title: #575757; // --txB (light → --gr66)
+  --m-tile: var(--brand-northstar); // --sf16 light
   --m-tile-line: transparent;
   --m-accent: var(--brand-northstar);
   --m-badge: #fff;
@@ -297,8 +297,8 @@
     --m-inner: #8a8a85;
     --m-fill: #4a4a47;
     --m-text: #66665f;
-    --m-title: #f2f2f2; // --modTtl → --gr5
-    --m-tile: #020202; // --Cc25 dark
+    --m-title: #c4c4c4; // --txB → --gr23
+    --m-tile: #020202; // --sf16 dark
     --m-tile-line: #f2f2f2;
     --m-accent: var(--brand-northstar-soft);
     --m-badge: #262626;
@@ -384,7 +384,7 @@
   }
 }
 
-// Digit tiles (--Cc25) with small label lines
+// Digit tiles (--sf16) with small label lines
 .ds-cd__tiles {
   display: flex;
   flex: 0 0 auto;

@@ -1,11 +1,13 @@
 // English copy for the whole page.
 
 const en = {
-  documentTitle: "Daniel Popa — Senior UX/UI Designer | Frontend Development",
+  documentTitle: "Daniel Popa — Senior UX/UI Designer | Design Systems & Frontend",
   metaDescription:
-    "Daniel Popa is a Senior UX/UI Designer and Frontend Developer based in Nuremberg with 10+ years of experience in UI/UX, CSS/SCSS, WordPress, web performance and accessibility.",
+    "Daniel Popa is a Senior UX/UI Designer based in Nuremberg with 10+ years of experience in UX/UI design, design systems, frontend, web performance and accessibility.",
   socialDescription:
     "Thoughtful design, made to work. Explore the practice and experience of Daniel Popa.",
+  socialImage: "og-image-en.jpg", // in public/, 1200 × 630
+  socialImageAlt: "Daniel Popa – Senior UX/UI Designer | Design Systems & Frontend, with portrait photo",
   language: "Choose language",
   skip: "Skip to content",
   home: "Daniel Popa, home",
@@ -30,11 +32,12 @@ const en = {
     close: "Close navigation menu",
   },
   hero: {
-    role: ["Senior UX/UI Designer", "Frontend Development"],
+    role: ["Senior UX/UI Designer", "Design Systems & Frontend"],
     intro:
-      "For over 10 years, I have been designing and optimizing websites and digital applications. I combine UI/UX design with hands-on frontend experience, improve existing solutions, and use AI tools purposefully to make design and development processes more efficient.",
+      "For over 10 years, I have been designing and optimizing websites and digital applications. I combine UX/UI design with hands-on frontend experience, improve existing solutions, and use AI tools purposefully to make design and development processes more efficient.",
     work: "Explore my work",
-    downloadCv: "Download my CV (German)",
+    downloadCv: "Download my CV",
+    cvFile: "Resume_Daniel_Popa.pdf", // in public/
     about: "About me",
     art: "Portrait of Daniel Popa in a light blue shirt",
     location: "Location",
@@ -65,25 +68,25 @@ const en = {
         icon: "target",
         label: "The approach",
         text:
-          "Keep palette values reusable for any context; use semantic aliases for established roles such as links and article titles.",
+          "Every color gets a clear job: text, title, link, background or surface. Underneath sit a shared grayscale and the brand’s own colors.",
       },
       {
         icon: "bulb",
         label: "Why it matters",
         text:
-          "One component stylesheet serves all seven brands: a rebrand only touches the local color file, dark mode just remaps variables under [data-theme=\"dark\"], and about 4,800 gray references stay consistent everywhere – without a sprawling catalog of one-off semantic names.",
+          "One component stylesheet serves all seven brands: a rebrand only touches the local color file, dark mode just remaps variables under [data-theme=\"dark\"], and about 4,500 gray references stay consistent everywhere.",
       },
       {
         icon: "puzzle",
         label: "My contribution",
         text:
-          "A four-layer color strategy: a global grayscale (--gr5 to --gr93, named by % black) shared by every brand, brand primitives per portal (--PrCl, --AcCl), a few semantic roles for text, titles, links, backgrounds and buttons, and numbered light/dark pairs like --Cc25 for everything else – rolled out brand by brand.",
+          "A four-layer color strategy: a global grayscale (--gr5 to --gr93, named by % black) shared by every brand, brand primitives per portal (--PrCl, --AcCl), semantic roles for text, titles, links, backgrounds and buttons, and surface tokens like --sf16 for colored areas in modules – rolled out brand by brand.",
       },
       {
-        icon: "unsemantic",
-        label: "Unsemantic colors",
+        icon: "before-after",
+        label: "Before and after",
         text:
-          "--Cc25 names a color, not a role. It holds one value for light mode and one for dark mode, and components like the countdown use it directly wherever they need the brand color without a global meaning – no new semantic alias required.",
+          "The colors used to have only numbers, such as --Cc25 – the name didn’t say what they were for. Of 7,136 such references, only 54 remain, all on one website outside the seven brands.",
       },
     ],
     tokenDemo: {
@@ -93,12 +96,12 @@ const en = {
       gray: "Grayscale",
       brand: "Brand",
       role: "Role",
-      palette: "Palette",
+      surface: "Surface",
       notes: [
         "The same for every brand – named by % black",
         "One value per portal – the only place a rebrand touches",
         "Recurring jobs get a name",
-        "A color, not a role – one value each for light and dark",
+        "Colored areas in modules – one value each for light and dark",
       ],
       layersCaption: "Each layer builds on the one before – from general to specific",
       modulesCaption: "Same structure – only the tokens change",
@@ -113,7 +116,7 @@ const en = {
       uses: {
         brand: "Brand color – the poll's button and comment link",
         title: "Semantic role – the countdown title",
-        tile: "Palette value – the countdown's digit tiles",
+        tile: "Surface token – the countdown's digit tiles",
       },
       tokensNote:
         "Same components, same CSS – switching only changes these values.",
@@ -166,25 +169,25 @@ const en = {
             },
             {
               term: "Clarity",
-              text: "A semantic token for every single color use leads to an endless list of variables holding the same values.",
+              text: "Numbers like --Cc25 don’t say what a color is for. Anyone changing it first has to find every place it’s used.",
             },
           ],
           solutionLabel: "What I did",
           solutionLead:
-            "Not every color use needs its own semantic token. I ordered the colors into four layers – from general to specific – and rolled them out brand by brand:",
+            "A color’s name should show what it’s for. I ordered the colors into four layers – from general to specific – and rolled them out brand by brand:",
           steps: [
             "A global grayscale from --gr5 to --gr93, named by % black – the same for every brand.",
             "Brand primitives per portal (--PrCl1, --AcCl) – the only file a rebrand touches.",
-            "A few semantic roles for recurring jobs: text, titles, links, backgrounds and buttons (e.g. --lk → --PrCl1).",
-            "Numbered light/dark pairs like --Cc25 for everything else – a color, not a role, usable directly in components.",
+            "Semantic roles for recurring jobs: text, titles, links, backgrounds and buttons (e.g. --lk → --PrCl1).",
+            "Surface tokens like --sf16 for colored areas in modules – one value each for light and dark, set by each brand.",
           ],
           resultLabel: "Result",
           result:
-            "One component stylesheet serves all seven brands. A rebrand only touches the local color file, and dark mode just remaps variables.",
+            "One component stylesheet serves all seven brands, and of 7,136 old color references only 54 remain. A rebrand only touches the local color file, and dark mode just remaps variables.",
           moreLabel: "How I approached it",
           deeperLabel: "Technical details",
           deeper:
-            "Dark mode remaps the variables under [data-theme=\"dark\"] – the components themselves don't change. About 4,800 gray references use the same scale and stay consistent everywhere. Countdown example: the title uses the semantic role --modTtl (light → --gr80 · #333333, dark → --gr5 · #f2f2f2), the digit tiles use the unsemantic value --Cc25 (Northstar: #285b78 light, #020202 dark). Happy to walk through the details in an interview.",
+            "Dark mode remaps the variables under [data-theme=\"dark\"] – the components themselves don't change. About 4,500 gray references use the same scale and stay consistent everywhere. Countdown example: the title uses the semantic role --txB for text (light → --gr66 · #575757, dark → --gr23 · #c4c4c4), the digit tiles use the surface token --sf16 (Northstar: #285b78 light, #020202 dark). Happy to walk through the details in an interview.",
         },
       },
       {
@@ -365,7 +368,7 @@ const en = {
         ],
         resultLabel: "Result",
         result:
-          "New modules are built and tested before they reach the site: the countdown module went from its first story to production in under two weeks, and as a team we brought the contrast audit across three core brands from 1,708 findings down to 0.",
+          "New modules are built and tested before they reach the site: the countdown module went from its first story to production in just under four weeks, and as a team we brought the contrast audit across three core brands from 1,708 findings down to 0.",
         moreLabel: "How I approached it",
         deeperLabel: "Technical details",
         // Toggletip on the first mention in the technical details
@@ -500,13 +503,13 @@ const en = {
     noteLabel: "10+ years on the web",
     noteTab: "since 2011",
     intro:
-      "I started in graphic and media design, and that's still how I work: design and front end together, from the first idea to the finished page. Since 2014 at Computec Media I've designed and built responsive websites, landing pages and WordPress front ends for a range of media brands. My focus: UI/UX, web performance and accessibility.",
+      "I started in graphic and media design, and that's still how I work: design and front end together, from the first idea to the finished page. Since 2014 at Computec Media I've designed and built responsive websites, landing pages and WordPress front ends for a range of media brands. My focus: UX/UI, web performance and accessibility.",
   },
-  // Faithful translation of the German Zwischenzeugnis (29 Sep 2026)
+  // Faithful translation of the signed German Zwischenzeugnis (27 Oct 2026)
   testimonial: {
     eyebrow: "What others say",
     quote:
-      "He communicated clearly, kindly and with a focus on solutions, and enjoyed a high level of trust and appreciation from everyone involved.",
+      "He communicated clearly, kindly and with a focus on solutions, and always enjoyed the highest trust and appreciation from everyone involved.",
     name: "Markus Wollny",
     role: "Head of Web Development, Computec Media",
   },
@@ -521,7 +524,7 @@ const en = {
     groups: [
       {
         icon: "interface",
-        title: "UI/UX Design",
+        title: "UX/UI Design",
         description:
           "User-focused interfaces, from the first idea through to a tested prototype.",
         skills: ["UI concepts", "Wireframes", "Prototyping", "Mobile first"],
@@ -547,7 +550,7 @@ const en = {
         skills: [
           "HTML5",
           "CSS / SCSS",
-          { name: "JavaScript", level: "basic knowledge" },
+          { name: "JavaScript", level: "hands-on experience" },
           { name: "React", level: "first hands-on experience" },
           "WordPress",
           { name: "PHP templates", level: "hands-on experience" },
@@ -579,45 +582,52 @@ const en = {
     more: "Read more",
     less: "Show less",
     // Oldest first: the timeline reads left → right towards today.
-    // Texts follow the CV (public/Lebenslauf_Daniel_Popa.pdf) — keep both in sync.
+    // Texts follow the CV (public/Resume_Daniel_Popa.pdf) — keep both in sync.
     entries: [
       {
-        range: "2008–2011",
-        duration: "3 years",
+        range: "March 2008 – August 2011",
+        duration: "3.5 years",
         role: "Graphic & Media Designer, Digital & Print",
         company: "S.C. Noblesse S.R.L. · Sibiu, Romania",
         description:
-          "Design of digital and print media, logos and corporate designs, and development of visual concepts.",
+          "Typeset a local newspaper and business magazines; designed ads and Flash banners.",
       },
       {
-        range: "2011–2014",
-        duration: "3 years",
-        role: "Media Designer · Freelancer",
+        range: "October 2011 – July 2014",
+        duration: "almost 3 years",
+        role: "Web & Media Designer",
         company: "World of Cruise S.R.L. · Sibiu, Romania",
         description:
-          "Design and development of websites and frontends with HTML, CSS, JavaScript and jQuery. Print and digital media, logos and corporate designs, plus client consulting.",
+          "Designed and maintained the website, and created digital maps, print and digital media.",
       },
       {
-        range: "2014–2016",
+        range: "July 2014 – July 2016",
         duration: "2 years",
-        role: "Trainee UI/UX Design & Frontend Development",
+        role: "UX/UI & Web Design Trainee",
         company: "Computec Media GmbH · Fürth, Germany",
         description:
-          "Contributed to the concept, design and development of websites, landing pages and UI prototypes. Developed WordPress themes and frontend components, plus testing and performance optimization.",
+          "Helped design UI prototypes and landing pages, and built WordPress themes.",
       },
       {
-        range: "2016 – now",
-        since: 2016,
-        role: "UI/UX Designer & Frontend Developer",
+        range: "July 2016 – Present",
+        since: "2016-07",
+        role: "UX/UI & Web Designer",
         company: "Computec Media GmbH · Fürth, Germany",
-        description:
-          "Concept, redesign and continuous optimization of responsive websites and digital applications for a range of media brands. Built a central CSS color system with semantic and reusable variables for consistent UI in light and dark mode (see case study 01). Development and maintenance of frontend components, WordPress themes and PHP templates with HTML, CSS/SCSS and JavaScript. Optimization of web performance, Core Web Vitals, accessibility and SEO. UI concepts, wireframes and prototypes in collaboration with backend, marketing and other teams, with targeted use of AI tools.",
+        points: [
+          "Design modules, landing pages and templates using wireframes, mockups and prototypes for PC Games, PC Games Hardware, buffed and other brands.",
+          "Designed and implemented dark mode for several brands (colors, contrast, icons).",
+          "Adapted design and layout guidelines to WCAG for the German Accessibility Act (BFSG), e.g. raising a badge’s contrast from 4.09:1 to 8.31:1.",
+          "Create design guidelines and reusable CSS classes for developers, and coordinate with development, editorial and marketing through to launch.",
+          "Develop and maintain frontend components, WordPress themes and PHP templates with HTML, CSS/SCSS and JavaScript.",
+          "Use AI tools such as Claude Code for prototypes, UI components and testing tools, and review the results myself.",
+          "Design newsletters, campaign pages and advertorial landing pages for advertisers.",
+        ],
       },
     ],
   },
   contact: {
     title: "Let’s talk",
-    lead: "I’m open to new roles in UI/UX design and frontend development – remote or on-site in Nuremberg.",
+    lead: "I’m open to new roles in UX/UI design and frontend development – remote or on-site in Nuremberg.",
     emailCta: "Email me",
     linkedin: "LinkedIn",
     email: "popadaniel.office@gmail.com",

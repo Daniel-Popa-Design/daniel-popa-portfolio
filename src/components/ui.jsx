@@ -164,21 +164,65 @@ export function ClampedText({ text, lines = 4, className = "", moreLabel, lessLa
         {text}
       </p>
       {overflows && (
-        <button
-          type="button"
-          className="clamped-text__toggle"
-          aria-expanded={open}
-          aria-controls={id}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? lessLabel : moreLabel}
-          {/* Chevron: down = closed, rotates up when open (via aria-expanded) */}
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M3 4.5 6 7.5l3-3" />
-          </svg>
-        </button>
+        <MoreToggle
+          controls={id}
+          lessLabel={lessLabel}
+          moreLabel={moreLabel}
+          onToggle={() => setOpen((value) => !value)}
+          open={open}
+        />
       )}
     </>
+  );
+}
+
+// Bullet list, closed: only the first point, clamped to a few lines (same
+// height as the one-sentence roles); the toggle reveals the full list
+export function CollapsibleList({ items, lines = 3, className = "", moreLabel, lessLabel }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+
+  return (
+    <>
+      <ul id={id} className={className}>
+        {items.map((item, index) => (
+          <li key={item} hidden={!open && index > 0}>
+            {/* Clamped inside the li, so the bullet stays */}
+            <span className={`clamped-text${open ? "" : " is-clamped"}`} style={{ "--clamp-lines": lines }}>
+              {item}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {items.length > 1 && (
+        <MoreToggle
+          controls={id}
+          lessLabel={lessLabel}
+          moreLabel={moreLabel}
+          onToggle={() => setOpen((value) => !value)}
+          open={open}
+        />
+      )}
+    </>
+  );
+}
+
+// "Mehr lesen" / "Weniger anzeigen" button, shared by text and list
+function MoreToggle({ controls, lessLabel, moreLabel, onToggle, open }) {
+  return (
+    <button
+      type="button"
+      className="clamped-text__toggle"
+      aria-expanded={open}
+      aria-controls={controls}
+      onClick={onToggle}
+    >
+      {open ? lessLabel : moreLabel}
+      {/* Chevron: down = closed, rotates up when open (via aria-expanded) */}
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M3 4.5 6 7.5l3-3" />
+      </svg>
+    </button>
   );
 }
 

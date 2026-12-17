@@ -32,8 +32,8 @@ export function ContactSection({ text }) {
           </a>
           <a
             className="text-link"
-            href={`${import.meta.env.BASE_URL}Lebenslauf_Daniel_Popa.pdf`}
-            download="Lebenslauf_Daniel_Popa.pdf"
+            href={`${import.meta.env.BASE_URL}${text.hero.cvFile}`}
+            download={text.hero.cvFile}
           >
             <span>{text.hero.downloadCv}</span>
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">

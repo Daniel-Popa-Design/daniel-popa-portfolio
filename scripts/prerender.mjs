@@ -31,6 +31,8 @@ for (const language of ["de", "en"]) {
   html = setById(html, "meta-description", "content", text.metaDescription);
   html = setById(html, "og-title", "content", text.documentTitle);
   html = setById(html, "og-description", "content", text.socialDescription);
+  html = setById(html, "og-image", "content", `${SITE_URL}${text.socialImage}`);
+  html = setById(html, "og-image-alt", "content", text.socialImageAlt);
   html = setById(html, "og-url", "content", url);
   html = setById(html, "og-locale", "content", language === "en" ? "en_US" : "de_DE");
   html = setById(html, "canonical", "href", url);

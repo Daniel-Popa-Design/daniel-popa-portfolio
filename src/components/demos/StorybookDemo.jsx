@@ -5,17 +5,21 @@ import { useEffect, useState } from "react";
 import { countdownDomains } from "./portalData.js";
 import { PORTALS, SB_VIEWS, THEMES, VIEWPORTS, isFailingView } from "./storybookData.js";
 import { ZoomIcon } from "../icons.jsx";
+import { useSlidingPill } from "../../slidingPill.js";
 import { useReducedMotion } from "../../utils.js";
 
 const STEP_MS = 320;
 
 // Compact segmented control of the sketch toolbar
 function Segment({ label, options, value, onChange }) {
+  const groupRef = useSlidingPill(value);
+
   return (
-    <div className="sb-seg" role="group" aria-label={label}>
+    <div className="sb-seg" role="group" aria-label={label} ref={groupRef}>
       {options.map(([key, optionLabel]) => (
         <button
           aria-pressed={value === key}
+          data-pill-option=""
           key={key}
           onClick={() => onChange(key)}
           type="button"

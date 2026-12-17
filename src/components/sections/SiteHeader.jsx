@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LanguageSwitcher } from "../LanguageSwitcher.jsx";
 import { ArrowIcon, ToTopIcon } from "../icons.jsx";
+import { useSlidingPill } from "../../slidingPill.js";
 
 // Page sections → menu entry they belong to (null = no entry)
 const NAV_SECTIONS = [
@@ -25,7 +26,7 @@ export function SiteHeader({ text, language, onLanguageChange, wordmarkRef, onSc
   const [activeSection, setActiveSection] = useState(null);
   const headerRef = useRef(null);
   const menuToggleRef = useRef(null);
-  const navRef = useRef(null);
+  const navRef = useSlidingPill(activeSection);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -49,7 +50,7 @@ export function SiteHeader({ text, language, onLanguageChange, wordmarkRef, onSc
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, navRef]);
 
   // Compact once the page is scrolled; the progress line under the header
   // shows how much of the page has been read (--scroll-progress, 0–1).
@@ -118,6 +119,7 @@ export function SiteHeader({ text, language, onLanguageChange, wordmarkRef, onSc
           {NAV_LINKS.map((key) => (
             <a
               key={key}
+              data-pill-option=""
               href={`#${key}`}
               className={activeSection === key ? "is-active" : undefined}
               aria-current={activeSection === key ? "location" : undefined}

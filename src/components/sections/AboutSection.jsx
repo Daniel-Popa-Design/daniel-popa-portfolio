@@ -1,7 +1,7 @@
 // About: intro note and the career timeline.
 
-import { copyrightYear } from "../../utils.js";
-import { ClampedText, NoteCard } from "../ui.jsx";
+import { fullYearsSince } from "../../utils.js";
+import { ClampedText, CollapsibleList, NoteCard } from "../ui.jsx";
 
 export function AboutSection({ text }) {
   return (
@@ -40,20 +40,29 @@ export function AboutSection({ text }) {
               <div className="career__body">
                 <p className="career__duration">
                   {entry.since
-                    ? `${copyrightYear - entry.since} ${text.experience.years}`
+                    ? `${fullYearsSince(entry.since)} ${text.experience.years}`
                     : entry.duration}
                 </p>
                 <h4>{entry.role}</h4>
                 {entry.company && (
                   <p className="career__company">{entry.company}</p>
                 )}
-                <ClampedText
-                  className="career__summary"
-                  lessLabel={text.experience.less}
-                  lines={4}
-                  moreLabel={text.experience.more}
-                  text={entry.description}
-                />
+                {entry.points ? (
+                  <CollapsibleList
+                    className="career__summary career__points"
+                    items={entry.points}
+                    lessLabel={text.experience.less}
+                    moreLabel={text.experience.more}
+                  />
+                ) : (
+                  <ClampedText
+                    className="career__summary"
+                    lessLabel={text.experience.less}
+                    lines={4}
+                    moreLabel={text.experience.more}
+                    text={entry.description}
+                  />
+                )}
               </div>
             </li>
           ))}

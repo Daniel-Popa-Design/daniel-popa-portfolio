@@ -417,7 +417,7 @@
   color: #fff;
   background: radial-gradient(circle at 15% 120%, rgba(196, 135, 232, 0.34), transparent 40%), linear-gradient(115deg, #24212c, #302a38 62%, #201e28);
   --module-accent: #f3d95d;
-  --modTtl: var(--gr80);
+  --txB: var(--gr66);
   height: 250px;
   min-height: 250px;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
@@ -444,7 +444,7 @@
 }
 
 .CountdownModule[data-theme=light] {
-  --modTtl: var(--gr80);
+  --txB: var(--gr66);
   --module-bg: var(--gr5);
   color: #292929;
   background: var(--module-bg);
@@ -456,7 +456,7 @@
   --Cc23: var(--brand-northstar-soft);
   --sf16: #000;
   --module-bg: var(--gr80);
-  --modTtl: var(--gr5);
+  --txB: var(--gr23);
   color: #fff;
   background: var(--module-bg);
 }
@@ -486,7 +486,7 @@
 
 .CountdownModule .countdownReleaseTitle {
   display: block;
-  color: var(--modTtl);
+  color: var(--txB);
 }
 
 .CountdownModule[data-theme=dark] .countdownTitle {
@@ -494,7 +494,7 @@
 }
 
 .CountdownModule[data-theme=dark] .countdownReleaseTitle {
-  color: var(--modTtl);
+  color: var(--txB);
 }
 
 .CountdownModule .countdownTitleGame {
@@ -651,7 +651,7 @@
 }
 
 #main .CountdownModule[data-theme=dark] .countdownReleaseTitle {
-  color: var(--modTtl);
+  color: var(--txB);
 }
 
 #main .CountdownModule[data-theme=dark] .countdownBadge {
@@ -668,7 +668,7 @@
 }
 
 #main .CountdownModule .countdownReleaseTitle {
-  color: var(--modTtl);
+  color: var(--txB);
 }
 
 #main .CountdownModule[data-theme=dark] .countdownTitleGame {
@@ -1173,14 +1173,14 @@ transform: perspective(400px) rotateX(0);
 // flat 4px corners, thin outlines, paper faces and the offset-print tint
 // (a copy of the shape shifted down-right, see <PollMark>). Only colours,
 // borders, corners, shadows and type change; every element keeps its
-// position and size. Token logic is unchanged: digit tiles use --Cc25
-// (#285b78 / #70486d light, #020202 dark), the title uses --modTtl.
+// position and size. Token logic is unchanged: digit tiles use --sf16
+// (#285b78 / #70486d light, #020202 dark), the title uses --txB.
 // ---------------------------------------------------------------------------
 
 #main #work .CountdownModule {
   --cd-line: var(--module-accent); // outlines + offset tint
   --cd-paper: #fff; // faces of tags, badge, secondary surfaces
-  --cd-tile: var(--module-accent); // --Cc25 light
+  --cd-tile: var(--module-accent); // --sf16 light
   --cd-action: var(--module-accent);
   border-color: #deddd7;
   border-radius: 10px;
@@ -1189,7 +1189,7 @@ transform: perspective(400px) rotateX(0);
 #main #work .CountdownModule[data-theme="dark"] {
   --cd-line: #e4e3dc;
   --cd-paper: #262624;
-  --cd-tile: #020202; // --Cc25 dark
+  --cd-tile: #020202; // --sf16 dark
   --cd-action: var(--module-accent);
   border-color: #454540;
 }
@@ -1203,7 +1203,7 @@ transform: perspective(400px) rotateX(0);
   animation: none;
 }
 
-// Digit tiles — flat --Cc25 face, thin outline, offset tint; no flip hinge
+// Digit tiles — flat --sf16 face, thin outline, offset tint; no flip hinge
 #main #work .CountdownModule .countdownValue {
   border: 1px solid var(--cd-line);
   border-radius: 4px;
@@ -1276,7 +1276,7 @@ transform: perspective(400px) rotateX(0);
   outline-offset: 2px;
 }
 
-// "Der Release-Countdown" — semi-bold title (colour stays --modTtl)
+// "Der Release-Countdown" — semi-bold title (colour stays --txB)
 #main #work .CountdownModule .countdownReleaseTitle {
   font-weight: 600;
 }
